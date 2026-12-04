@@ -8,6 +8,17 @@ Sitio estático listo para publicar en GitHub Pages.
 - `wj-craft3d-crm.html`: acceso directo a la gestión.
 - `calculadora-costos-impresion-3d.html`: calculadora de costos enlazada desde el CRM.
 
+## Activar sincronización con Supabase
+
+1. Antes del primer acceso a la nube, descargá un respaldo JSON desde cada dispositivo que tenga datos. Elegí como primer dispositivo el que tenga la información más completa: esa copia será la inicial en Supabase.
+2. En Supabase, abrí **SQL Editor → New query**, pegá el contenido de `supabase-setup.sql` y ejecutalo. Crea la tabla privada con políticas RLS para que cada cuenta solo lea y cambie su propio estado.
+3. En **Authentication → URL Configuration**, configurá **Site URL** con la dirección base de GitHub Pages y agregá la dirección completa de `wj-craft3d-crm.html` a **Redirect URLs**. Así los enlaces de confirmación de correo vuelven a tu sitio.
+4. Subí `wj-craft3d-crm.html` actualizado a GitHub y esperá a que termine GitHub Pages.
+5. Abrí la web en el dispositivo con los datos más completos, elegí **Crear cuenta**, registrá tu correo y contraseña y confirmá el correo si Supabase lo solicita.
+6. En los demás dispositivos iniciá sesión con la misma cuenta. Los cambios se guardan en Supabase y los demás dispositivos consultan actualizaciones cada cinco segundos.
+
+La URL y la clave publicable del proyecto ya están configuradas en el CRM. La clave publicable puede usarse en el navegador junto con RLS; nunca agregues una **Secret key** o `service_role` al HTML. El CRM guarda el estado de cada usuario en una fila privada. Al descargar datos cloud por primera vez en un dispositivo, la copia local previa también se guarda en ese navegador con la clave `wjcraft-precloud-*`.
+
 ## Publicar en GitHub Pages
 
 1. Creá un repositorio en GitHub.
